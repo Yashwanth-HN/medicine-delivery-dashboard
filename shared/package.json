@@ -1,0 +1,5 @@
+{
+  "name": "@medidash/shared",
+  "private": true,
+  "type": "module"
+}
