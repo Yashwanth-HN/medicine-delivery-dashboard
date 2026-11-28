@@ -2,6 +2,8 @@
 
 An internal, responsive web dashboard for a medicine delivery business. Staff sign up / sign in, see order summary cards, then search, filter and tab through customers and open any customer's profile and order history.
 
+**Live demo:** https://medicine-delivery-dashboard.onrender.com. Sign in with `demo@medidash.test` / `Demo@1234`. It's on Render's free plan, so the first load after a quiet period can take up to a minute.
+
 **Stack:** React 19 + Vite + Tailwind CSS v4 (frontend) · Node.js + Express 5 (backend) · SQLite via Node's built-in `node:sqlite` (database) · JWT in an httpOnly cookie (auth)
 
 | Document | Contents |
