@@ -84,7 +84,14 @@ NODE_ENV=production JWT_SECRET=<long-random> npm start
 # Windows PowerShell:
 #   $env:NODE_ENV="production"; $env:JWT_SECRET="<long-random>"; npm start
 ```
-Express then serves both the API and the built React app at http://localhost:4000. To host it, deploy the repo to any Node host (Render, Railway, Fly.io, a VM) with build command `npm run setup && npm run build`, start command `npm start`, and the env vars above. Use a persistent disk for `server/data/` so the SQLite file survives restarts. Note that `NODE_ENV=production` marks the session cookie `Secure`, so it needs HTTPS (which these hosts provide).
+Express then serves both the API and the built React app at http://localhost:4000. `NODE_ENV=production` marks the session cookie `Secure`, so a hosted version needs HTTPS.
+
+### Deploying to Render
+The repo includes a [render.yaml](render.yaml) blueprint (build command, start command, health check, Node 24 and a generated `JWT_SECRET`). In Render: **New → Blueprint → select this repo → Apply**.
+
+On Render's free plan:
+- The service sleeps after ~15 minutes without traffic, so the first visit after that takes about a minute to wake up.
+- The disk isn't persistent: the database is re-created with the demo data on every restart or redeploy, and accounts created through Sign up are lost then. The demo login always works. For permanent data, attach a Render disk and set `DATABASE_FILE` to a path on it, or move to PostgreSQL.
 
 ---
 
